@@ -11,37 +11,37 @@ export function Header({
   const initial = patientName.trim().charAt(0).toUpperCase() || 'S';
 
   return (
-    <header className="sticky top-0 z-20 px-5 pt-3 pb-1.5 flex items-center justify-between bg-transparent backdrop-blur-md">
+    <header className="sticky top-0 z-20 px-5 pt-4 pb-2.5 flex items-center justify-between bg-transparent backdrop-blur-md">
       <button
         type="button"
         onClick={onHomeClick}
-        className="flex items-center gap-2 active:opacity-75 transition-opacity"
+        className="flex items-center gap-2.5 active:opacity-75 transition-opacity"
       >
         <div
-          className="w-7 h-7 rounded-xl flex items-center justify-center shrink-0"
+          className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
           style={{ background: 'var(--accent-soft)' }}
         >
-          <ToothIcon size={15} color="var(--accent)" />
+          <ToothIcon size={19} color="var(--accent)" />
         </div>
         <span
-          className="text-[15px] font-bold tracking-tight"
+          className="text-[17px] font-bold tracking-tight"
           style={{ color: 'var(--navy)' }}
         >
           BrightSmile Clinic
         </span>
       </button>
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2.5">
         <button
           type="button"
           aria-label="Notifications"
           onClick={onNotificationsClick}
-          className="relative w-9 h-9 flex items-center justify-center rounded-full bg-white/80 border hairline shadow-sm active:scale-95 transition-transform"
+          className="relative w-10 h-10 flex items-center justify-center rounded-full bg-white/80 border hairline shadow-sm active:scale-95 transition-transform"
         >
-          <Bell className="w-4 h-4" style={{ color: 'var(--navy)' }} />
+          <Bell className="w-[18px] h-[18px]" style={{ color: 'var(--navy)' }} />
           {unreadCount > 0 && (
             <span
-              className="absolute top-2 right-2.5 w-1.5 h-1.5 rounded-full"
+              className="absolute top-2.5 right-2.5 w-2 h-2 rounded-full"
               style={{ background: '#FF3B30' }}
             />
           )}
@@ -51,7 +51,7 @@ export function Header({
           type="button"
           aria-label="Open profile"
           onClick={onProfileClick}
-          className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-white border-2 border-white shadow-sm active:scale-95 transition-transform"
+          className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white border-2 border-white shadow-sm active:scale-95 transition-transform"
           style={{
             background: 'linear-gradient(135deg, #2F80ED 0%, #007AFF 100%)',
           }}

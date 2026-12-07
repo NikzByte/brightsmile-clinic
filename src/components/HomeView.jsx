@@ -6,7 +6,6 @@ import {
   Clock,
   Info,
   Search,
-  Sparkles,
 } from 'lucide-react';
 import { DENTAL_INSIGHTS, DENTISTS } from '../data/mockData';
 import {
@@ -74,48 +73,27 @@ export function HomeView({
     : null;
 
   return (
-    <div className="px-5 pt-1 pb-24 space-y-4">
-      {/* Greeting Hero */}
-      <div className="flex items-center justify-between gap-3">
-        <div className="min-w-0">
-          <p className="text-[13px] font-medium" style={{ color: 'var(--gray)' }}>
-            Good Morning, {patientName}
-          </p>
-          <h1
-            className="text-2xl font-bold leading-[1.15] tracking-tight mt-0.5"
-            style={{ color: 'var(--navy)' }}
-          >
-            Take care of your{' '}
-            <span style={{ color: 'var(--accent)' }}>smile.</span>
-          </h1>
-        </div>
-
-        <div
-          className="relative w-14 h-14 rounded-full flex items-center justify-center shrink-0"
-          style={{
-            background:
-              'radial-gradient(circle at 35% 30%, #FFFFFF 0%, #DCEEFF 65%, #C8E3FF 100%)',
-            boxShadow: '0 8px 20px -10px rgba(0, 122, 255, 0.35)',
-          }}
+    <div className="px-5 pt-2 pb-28 space-y-6">
+      {/* Greeting + Search Bar */}
+      <div className="space-y-3">
+        <h1
+          className="text-[19px] font-semibold tracking-tight"
+          style={{ color: 'var(--navy)' }}
         >
-          <ToothIcon size={28} color="#007AFF" />
-          <span className="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full flex items-center justify-center bg-white shadow-sm">
-            <Sparkles className="w-3 h-3" style={{ color: '#007AFF' }} />
-          </span>
-        </div>
-      </div>
+          Good Morning, {patientName}
+        </h1>
 
-      {/* Search Bar Trigger */}
-      <button
-        type="button"
-        onClick={() => onOpenGuide('')}
-        className="w-full flex items-center gap-2.5 bg-white rounded-2xl px-3.5 py-2.5 border hairline shadow-sm text-left spring active:scale-[0.99]"
-      >
-        <Search className="w-4 h-4 shrink-0" style={{ color: 'var(--gray)' }} />
-        <span className="text-sm truncate" style={{ color: 'var(--gray)' }}>
-          Search procedures, symptoms, or care guides...
-        </span>
-      </button>
+        <button
+          type="button"
+          onClick={() => onOpenGuide('')}
+          className="w-full flex items-center gap-2.5 bg-white rounded-2xl px-3.5 py-2.5 border hairline shadow-sm text-left spring active:scale-[0.99]"
+        >
+          <Search className="w-4 h-4 shrink-0" style={{ color: 'var(--gray)' }} />
+          <span className="text-sm truncate" style={{ color: 'var(--gray)' }}>
+            Search procedures, symptoms, or care guides...
+          </span>
+        </button>
+      </div>
 
       {/* State-Aware Hero Section */}
       {nextVisit ? (
@@ -306,19 +284,19 @@ export function HomeView({
           </button>
         </div>
 
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-4 gap-2 pt-0.5">
           {FEATURED_SERVICES.map(({ id, dentist, title, subtitle, Icon, bg, color }) => (
             <button
               key={id}
               type="button"
               onClick={() => onQuickBook(dentist, id)}
-              className="bg-white rounded-2xl py-2.5 px-2 border hairline shadow-sm flex flex-col items-center text-center spring active:scale-95"
+              className="flex flex-col items-center text-center spring active:scale-95"
             >
               <div
-                className="w-10 h-10 rounded-xl flex items-center justify-center mb-1.5"
+                className="w-12 h-12 rounded-2xl flex items-center justify-center mb-2 shadow-sm"
                 style={{ background: bg }}
               >
-                <Icon size={20} color={color} />
+                <Icon size={22} color={color} />
               </div>
               <p
                 className="text-xs font-semibold leading-tight w-full"
